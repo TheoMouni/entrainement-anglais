@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QCM Entraînement & Bilan — Anglais</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <nav class="quick-nav" aria-label="Navigation principale">
+        <a class="nav-link" href="index.html">📊 Bilan</a>
+        <a class="nav-link" href="programme.html">🗓️ Programme &amp; S'entraîner</a>
+        <a class="nav-link active" href="qcm.html">🎲 QCM Entraînement</a>
+        <a class="nav-link" href="stats.html">📈 Sauvegarde / Statistiques</a>
+        <a class="nav-link" href="ressources.html">🌐 Sites utiles</a>
+      </nav>
+      <button class="btn btn-print" onclick="window.print()">🖨️ Imprimer / PDF</button>
+    </div>
+
+<section class="page-header-mini">
+      <h1>🎲 QCM Entraînement &amp; Test Bilan</h1>
+      <p>Choisis entre un QCM d'entraînement régénérable à l'infini ou le test bilan de base (18 QCM) pour mesurer tes progrès.</p>
+    </section>
+
+    <div class="mode-tabs" role="tablist">
+      <button class="mode-tab active" data-mode="entrainement" onclick="switchQcmMode('entrainement')">🎲 QCM Entraînement (Régénérable)</button>
+      <button class="mode-tab" data-mode="bilan" onclick="switchQcmMode('bilan')">🏆 QCM Bilan Diagnostic (18 QCM)</button>
+    </div>
+
+    <div id="mode-entrainement" class="mode-panel active">
+      <section class="card" id="qcm-global">
+        <h2>🎲 QCM Entraînement (Banque de 48 questions A2 → B2)</h2>
+        <p class="section-intro">
+          À chaque clic sur <strong>« 🎲 Générer un nouveau QCM »</strong>, une nouvelle série est tirée au sort dans la banque de questions.
+        </p>
+
+        <div class="global-controls">
+          <div class="control-group">
+            <label for="gq-count">Questions :</label>
+            <select id="gq-count" onchange="generateGlobalQuiz()">
+              <option value="10">10 questions (rapide)</option>
+              <option value="15" selected>15 questions (standard)</option>
+              <option value="20">20 questions (complet)</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="gq-filter">Thème :</label>
+            <select id="gq-filter" onchange="generateGlobalQuiz()">
+              <option value="all" selected>Tout mélanger (Global)</option>
+              <option value="Grammaire">Grammaire &amp; Temps</option>
+              <option value="Vocabulaire">Vocabulaire &amp; Faux amis</option>
+              <option value="Syntaxe">Syntaxe &amp; Emails</option>
+              <option value="Phrasal">Phrasal Verbs &amp; Deadlines</option>
+            </select>
+          </div>
+
+          <button class="btn btn-primary" onclick="generateGlobalQuiz()">🎲 Générer un nouveau QCM</button>
+        </div>
+
+        <div class="global-progress-wrap">
+          <div class="global-progress-meta">
+            <span id="gq-progress-label">0 / 15 répondues</span>
+            <span id="gq-bank-info">Banque : 48 questions</span>
+          </div>
+          <div class="bar-bg">
+            <div class="bar-fill" id="gq-progress-bar" style="width: 0%; background: var(--primary);"></div>
+          </div>
+        </div>
+
+        <div id="gq-container"></div>
+
+        <div class="exo-footer" style="margin-top:16px;">
+          <button class="btn btn-success" id="gq-submit-btn" onclick="gradeGlobalQuiz()">✅ Corriger ce QCM</button>
+          <button class="btn" onclick="generateGlobalQuiz()">🎲 Régénérer une nouvelle série</button>
+        </div>
+
+        <div id="gq-summary" class="global-summary">
+          <h3 style="margin-top:0;">Résultat de ton QCM Entraînement</h3>
+          <div class="summary-grid" id="gq-summary-grid"></div>
+          <p id="gq-advice" style="margin:0 0 12px; font-size:0.93rem;"></p>
+          <button class="btn btn-primary btn-sm" onclick="generateGlobalQuiz(true)">🎲 Nouveau QCM (questions différentes)</button>
+        </div>
+
+        <div class="history-bar" id="gq-history">
+          <span>📈 Historique de tes derniers scores :</span>
+          <span id="gq-history-chips">Aucun QCM validé pour le moment.</span>
+        </div>
+      </section>
+    </div>
+
+    <div id="mode-bilan" class="mode-panel">
+      <section class="card" id="retest-bilan">
+        <h2>🏆 QCM Bilan Diagnostic (18 QCM)</h2>
+        <p class="section-intro">
+          Repasse exactement le test initial (score de départ : <strong>7/18 — 39 %</strong>) pour mesurer tes progrès. Ton score s'enregistre automatiquement dans <strong>Sauvegarde / Statistiques</strong>.
+        </p>
+
+        <div class="global-progress-wrap">
+          <div class="global-progress-meta">
+            <span id="rt-progress-label">0 / 18 répondues</span>
+            <span>Objectif à battre : 7 / 18 (39 %)</span>
+          </div>
+          <div class="bar-bg">
+            <div class="bar-fill" id="rt-progress-bar" style="width: 0%; background: var(--success);"></div>
+          </div>
+        </div>
+
+        <div id="rt-questions-part1"></div>
+
+        <div class="reading-box">
+          <strong>Email pour les questions 16 à 18 — Subject: Update on the Lyon Office Relocation</strong><br /><br />
+          Hi team,<br />
+          Although we originally planned to move into the new office by mid-October, the renovation has run slightly behind schedule due to a delay in electrical inspections. As a result, we will remain at our current location until November 4th. In the meantime, anyone who prefers to work remotely on Fridays may continue to do so without prior approval. Please make sure to pack your personal items no later than October 30th.<br />
+          Best regards,<br />
+          Claire
+        </div>
+
+        <div id="rt-questions-part2"></div>
+
+        <div class="exo-footer" style="margin-top:16px;">
+          <button class="btn btn-success" id="rt-submit-btn" onclick="gradeRetakeTest()">✅ Valider et comparer avec mon score initial</button>
+          <button class="btn" onclick="initRetakeTest()">🔄 Recommencer le test</button>
+        </div>
+
+        <div id="rt-summary" class="global-summary">
+          <h3 style="margin-top:0;">Résultat de ton nouveau test bilan</h3>
+          <div class="summary-grid" id="rt-summary-grid"></div>
+          <p id="rt-comparison-msg" style="margin:0 0 12px; font-size:0.95rem; font-weight:600;"></p>
+          <a class="btn btn-primary btn-sm" href="stats.html" style="text-decoration:none;">📈 Voir &amp; exporter dans Sauvegarde / Statistiques</a>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="../js/app.js"></script>
+</body>
+</html>

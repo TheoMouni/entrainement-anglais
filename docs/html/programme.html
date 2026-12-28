@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Programme & S'entraîner — Anglais</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <nav class="quick-nav" aria-label="Navigation principale">
+        <a class="nav-link" href="index.html">📊 Bilan</a>
+        <a class="nav-link active" href="programme.html">🗓️ Programme &amp; S'entraîner</a>
+        <a class="nav-link" href="qcm.html">🎲 QCM Entraînement</a>
+        <a class="nav-link" href="stats.html">📈 Sauvegarde / Statistiques</a>
+        <a class="nav-link" href="ressources.html">🌐 Sites utiles</a>
+      </nav>
+      <button class="btn btn-print" onclick="window.print()">🖨️ Imprimer / PDF</button>
+    </div>
+
+    <section class="page-header-mini">
+      <h1>🗓️ Programme &amp; Espace d'entraînement</h1>
+      <p>20 minutes par jour du lundi au vendredi, avec minuteur intégré et sauvegarde automatique.</p>
+    </section>
+
+    <section class="card" id="programme">
+      <h2>📅 Planning de la semaine</h2>
+      <p class="section-intro">
+        Clique sur <strong>« ▶ Travailler »</strong> pour ouvrir immédiatement la séance interactive correspondante. La case <strong>Fait</strong> se coche automatiquement lorsque tu valides la journée en bas de ta séance.
+      </p>
+      <table class="responsive-table">
+        <thead>
+          <tr>
+            <th class="check-cell">Fait</th>
+            <th>Jour</th>
+            <th>Thème ciblé</th>
+            <th>Contenu de la séance (20 min)</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="check-cell" data-label="Fait"><input type="checkbox" id="day-lun" tabindex="-1" aria-disabled="true" onclick="return false;" style="pointer-events: none; cursor: default;" aria-label="Lundi" /></td>
+            <td data-label="Jour"><strong>Lundi</strong></td>
+            <td data-label="Thème">Grammaire de base</td>
+            <td class="full-mobile" data-label="Séance">Fiche <em>Present Simple/Continuous &amp; Past Perfect</em> + quiz + 5 phrases liées au travail.</td>
+            <td data-label="Action"><button class="btn btn-primary btn-sm" onclick="openDay('lundi', true)">▶ Travailler</button></td>
+          </tr>
+          <tr>
+            <td class="check-cell" data-label="Fait"><input type="checkbox" id="day-mar" tabindex="-1" aria-disabled="true" onclick="return false;" style="pointer-events: none; cursor: default;" aria-label="Mardi" /></td>
+            <td data-label="Jour"><strong>Mardi</strong></td>
+            <td data-label="Thème">Vocabulaire pro</td>
+            <td class="full-mobile" data-label="Séance">10 flashcards interactives (faux amis, <em>make/do</em>, <em>deadlines</em>) + mini-quiz d'ancrage.</td>
+            <td data-label="Action"><button class="btn btn-primary btn-sm" onclick="openDay('mardi', true)">▶ Travailler</button></td>
+          </tr>
+          <tr>
+            <td class="check-cell" data-label="Fait"><input type="checkbox" id="day-mer" tabindex="-1" aria-disabled="true" onclick="return false;" style="pointer-events: none; cursor: default;" aria-label="Mercredi" /></td>
+            <td data-label="Jour"><strong>Mercredi</strong></td>
+            <td data-label="Thème">Emails &amp; Syntaxe</td>
+            <td class="full-mobile" data-label="Séance">Règles <code>V-ing</code> &amp; <code>despite</code> + quiz + atelier de rédaction d'email pro corrigé.</td>
+            <td data-label="Action"><button class="btn btn-primary btn-sm" onclick="openDay('mercredi', true)">▶ Travailler</button></td>
+          </tr>
+          <tr>
+            <td class="check-cell" data-label="Fait"><input type="checkbox" id="day-jeu" tabindex="-1" aria-disabled="true" onclick="return false;" style="pointer-events: none; cursor: default;" aria-label="Jeudi" /></td>
+            <td data-label="Jour"><strong>Jeudi</strong></td>
+            <td data-label="Thème">Phrasal verbs &amp; Écoute</td>
+            <td class="full-mobile" data-label="Séance">Audio intégré &amp; <em>shadowing</em> phrase par phrase + quiz sur 5 <em>phrasal verbs</em> de bureau.</td>
+            <td data-label="Action"><button class="btn btn-primary btn-sm" onclick="openDay('jeudi', true)">▶ Travailler</button></td>
+          </tr>
+          <tr>
+            <td class="check-cell" data-label="Fait"><input type="checkbox" id="day-ven" tabindex="-1" aria-disabled="true" onclick="return false;" style="pointer-events: none; cursor: default;" aria-label="Vendredi" /></td>
+            <td data-label="Jour"><strong>Vendredi</strong></td>
+            <td data-label="Thème">Pratique active</td>
+            <td class="full-mobile" data-label="Séance">Simulation de mini-réunion en anglais + révision rapide des flashcards « À revoir ».</td>
+            <td data-label="Action"><button class="btn btn-primary btn-sm" onclick="openDay('vendredi', true)">▶ Travailler</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card" id="studio">
+      <div class="studio-header">
+        <div>
+          <h2 style="margin-bottom:4px;">🎯 Séance du jour</h2>
+          <p class="section-intro" style="margin:0;">Choisis ta séance et lance le minuteur de 20 minutes.</p>
+        </div>
+        <div class="timer-box" aria-label="Minuteur de séance 20 minutes">
+          <span>⏱️</span>
+          <span class="timer-display" id="timer-display">20:00</span>
+          <button class="timer-btn" id="timer-toggle" onclick="toggleTimer()">Start</button>
+          <button class="timer-btn" onclick="resetTimer()">Reset</button>
+        </div>
+      </div>
+
+      <div class="day-tabs" role="tablist">
+        <button class="day-tab active" data-day="lundi" onclick="openDay('lundi', false)">Lundi <small>Grammaire</small></button>
+        <button class="day-tab" data-day="mardi" onclick="openDay('mardi', false)">Mardi <small>Vocabulaire</small></button>
+        <button class="day-tab" data-day="mercredi" onclick="openDay('mercredi', false)">Mercredi <small>Emails &amp; Syntaxe</small></button>
+        <button class="day-tab" data-day="jeudi" onclick="openDay('jeudi', false)">Jeudi <small>Écoute &amp; Phrasal</small></button>
+        <button class="day-tab" data-day="vendredi" onclick="openDay('vendredi', false)">Vendredi <small>Mise en situation</small></button>
+      </div>
+
+      <div id="panel-lundi" class="day-panel active">
+        <div class="lesson-card">
+          <span class="step-badge">Étape 1 · 5 min — Mémo Express</span>
+          <h3>Present Simple vs Present Continuous &amp; Past Perfect</h3>
+          <div class="lesson-grid">
+            <div class="rule-pill">
+              <strong>Present Simple (Habitude / Routine)</strong>
+              Avec <em>every day, usually, on Mondays</em>.<br />
+              Ex : <code>She goes to work by train.</code>
+            </div>
+            <div class="rule-pill">
+              <strong>Present Continuous (En ce moment)</strong>
+              Avec <em>right now, currently, this week</em>.<br />
+              Ex : <code>I am working on the budget.</code>
+            </div>
+            <div class="rule-pill">
+              <strong>Past Perfect (Passé avant le passé)</strong>
+              <code>had + participe passé</code> pour l'action la plus ancienne.<br />
+              Ex : <code>When I arrived, the meeting had started.</code>
+            </div>
+          </div>
+        </div>
+
+        <div class="sub-block">
+          <span class="step-badge">Étape 2 · 7 min — Quiz d'application</span>
+          <div id="quiz-lundi"></div>
+          <div class="exo-footer">
+            <span class="exo-score" id="score-lundi">Score : 0 / 5</span>
+            <button class="btn btn-sm" onclick="renderQuiz('lundi')">🔄 Recommencer</button>
+          </div>
+        </div>
+
+        <div class="sub-block">
+          <span class="step-badge">Étape 3 · 8 min — Tes 5 phrases liées à ton travail</span>
+          <div class="guided-inputs">
+            <div class="guided-row">
+              <label for="lun-s1">1. Une tâche que tu fais chaque matin ou chaque semaine (Present Simple) :</label>
+              <input type="text" id="lun-s1" placeholder="Ex: Every morning, I check my emails and..." oninput="saveNotes()" />
+            </div>
+            <div class="guided-row">
+              <label for="lun-s2">2. Une réunion ou habitude d'équipe (Present Simple) :</label>
+              <input type="text" id="lun-s2" placeholder="Ex: My team usually meets on..." oninput="saveNotes()" />
+            </div>
+            <div class="guided-row">
+              <label for="lun-s3">3. Un projet sur lequel tu travailles en ce moment (Present Continuous) :</label>
+              <input type="text" id="lun-s3" placeholder="Ex: This week, I am currently working on..." oninput="saveNotes()" />
+            </div>
+            <div class="guided-row">
+              <label for="lun-s4">4. Une chose que tu es en train d'apprendre ou d'améliorer (Present Continuous) :</label>
+              <input type="text" id="lun-s4" placeholder="Ex: Right now, I am improving my..." oninput="saveNotes()" />
+            </div>
+            <div class="guided-row">
+              <label for="lun-s5">5. Une action déjà finie avant un moment passé (Past Perfect : had + V3) :</label>
+              <input type="text" id="lun-s5" placeholder="Ex: By the time my manager called, I had already sent..." oninput="saveNotes()" />
+            </div>
+          </div>
+          <span class="save-hint">💾 Sauvegarde automatique activée (inclus dans l'export)</span>
+        </div>
+
+        <div class="day-complete-bar">
+          <span style="font-size:0.9rem; color:var(--muted);">Séance du lundi terminée ?</span>
+          <button class="btn btn-success" onclick="completeDay('day-lun', this)">✅ Valider le Lundi</button>
+        </div>
+      </div>
+
+      <div id="panel-mardi" class="day-panel">
+        <div class="sub-block">
+          <span class="step-badge">Étape 1 · 12 min — 10 Flashcards Pro Interactives</span>
+          <p class="section-intro" style="margin-bottom:14px;">
+            Clique sur la carte pour voir la traduction et un exemple pro. Les cartes « 🔁 À revoir » seront automatiquement reprises le vendredi.
+          </p>
+          <div class="flashcard-wrap">
+            <div class="flashcard" id="flashcard-box" onclick="flipCard()">
+              <div class="fc-side-tag" id="fc-side-tag">RECTO · CLIQUE POUR RETOURNER</div>
+              <div class="fc-main" id="fc-main"></div>
+              <div class="fc-example" id="fc-example"></div>
+            </div>
+            <div class="fc-controls">
+              <button class="btn btn-sm" onclick="prevCard()">← Précédente</button>
+              <button class="btn btn-sm" style="background:var(--warning-bg); border-color:var(--warning); color:var(--warning);" onclick="markCard('review')">🔁 À revoir</button>
+              <button class="btn btn-sm" style="background:var(--success-bg); border-color:var(--success); color:var(--success);" onclick="markCard('known')">✅ Je connais</button>
+              <button class="btn btn-sm" onclick="nextCard()">Suivante →</button>
+            </div>
+            <div class="fc-stats" id="fc-stats"></div>
+          </div>
+        </div>
+
+        <div class="sub-block">
+          <span class="step-badge">Étape 2 · 8 min — Quiz Faux amis, Make/Do &amp; Deadlines</span>
+          <div id="quiz-mardi"></div>
+          <div class="exo-footer">
+            <span class="exo-score" id="score-mardi">Score : 0 / 5</span>
+            <button class="btn btn-sm" onclick="renderQuiz('mardi')">🔄 Recommencer</button>
+          </div>
+        </div>
+
+        <div class="day-complete-bar">
+          <span style="font-size:0.9rem; color:var(--muted);">Séance du mardi terminée ?</span>
+          <button class="btn btn-success" onclick="completeDay('day-mar', this)">✅ Valider le Mardi</button>
+        </div>
+      </div>
+
+      <div id="panel-mercredi" class="day-panel">
+        <div class="lesson-card">
+          <span class="step-badge">Étape 1 · 4 min — Les 4 réflexes d'un email pro</span>
+          <div class="lesson-grid">
+            <div class="rule-pill">
+              <strong>1. look forward to + V-ing</strong>
+              <code>I look forward to hearing from you.</code><br />
+              <code>Looking forward to meeting you.</code>
+            </div>
+            <div class="rule-pill">
+              <strong>2. suggest + V-ing</strong>
+              <code>I suggest scheduling a call.</code><br />
+              (Jamais <em>suggest to schedule</em>)
+            </div>
+            <div class="rule-pill">
+              <strong>3. despite + Nom / V-ing</strong>
+              <code>Despite the delay...</code><br />
+              <code>Despite being busy...</code> (Jamais <em>despite of</em>)
+            </div>
+            <div class="rule-pill">
+              <strong>4. Préposition + V-ing</strong>
+              <code>Thank you for sending...</code><br />
+              <code>Before leaving the office...</code>
+            </div>
+          </div>
+        </div>
+
+        <div class="sub-block">
+          <span class="step-badge">Étape 2 · 6 min — Quiz Syntaxe d'email</span>
+          <div id="quiz-mercredi"></div>
+          <div class="exo-footer">
+            <span class="exo-score" id="score-mercredi">Score : 0 / 5</span>
+            <button class="btn btn-sm" onclick="renderQuiz('mercredi')">🔄 Recommencer</button>
+          </div>
+        </div>
+
+        <div class="sub-block">
+          <span class="step-badge">Étape 3 · 10 min — Atelier Email Pro</span>
+          <div class="note" style="margin-top:0; margin-bottom:12px;">
+            <strong>Mission :</strong> Écris un court email à un collègue (Alex) pour :<br />
+            1) Dire que tu travailles <em>actuellement</em> sur le rapport mensuel.<br />
+            2) <em>Reporter</em> la réunion de mardi et <em>suggérer</em> jeudi à 10h.<br />
+            3) Demander ses chiffres <em>au plus tard</em> mercredi à 17h.<br />
+            4) Conclure avec <em>look forward to + V-ing</em>.
+          </div>
+          <textarea id="mer-email" placeholder="Hi Alex,&#10;&#10;I am currently..." oninput="saveNotes()"></textarea>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
+            <button class="btn btn-primary btn-sm" onclick="toggleEl('mer-model')">💡 Voir / masquer un modèle corrigé</button>
+            <button class="btn btn-sm" onclick="document.getElementById('mer-email').value=''; saveNotes();">Effacer</button>
+          </div>
+          <div id="mer-model" class="model-answer">
+            <strong>Modèle naturel (B1-B2 pro) :</strong>
+            <p style="margin-bottom:8px;">
+              Hi Alex,<br /><br />
+              I am <span class="hl">currently working</span> on the monthly report, and <span class="hl">despite having</span> a very busy week, everything is on track.
+              However, I need to <span class="hl">put off</span> our Tuesday meeting. I <span class="hl">suggest rescheduling</span> it to Thursday at 10:00 AM.<br />
+              Could you please send me your figures <span class="hl">no later than</span> Wednesday at 5:00 PM?<br /><br />
+              I <span class="hl">look forward to hearing</span> from you.<br />
+              Best regards,<br />
+              [Ton prénom]
+            </p>
+          </div>
+        </div>
+
+        <div class="day-complete-bar">
+          <span style="font-size:0.9rem; color:var(--muted);">Séance du mercredi terminée ?</span>
+          <button class="btn btn-success" onclick="completeDay('day-mer', this)">✅ Valider le Mercredi</button>
+        </div>
+      </div>
+
+      <div id="panel-jeudi" class="day-panel">
+        <div class="sub-block">
+          <span class="step-badge">Étape 1 · 12 min — Écoute &amp; Shadowing (Audio intégré)</span>
+          <p class="section-intro" style="margin-bottom:12px;">
+            Écoute ce message vocal en anglais, puis clique sur <strong>🔊 Répéter</strong> sur chaque phrase pour pratiquer le <em>shadowing</em> à voix haute.
+          </p>
+
+          <div class="audio-bar">
+            <button class="btn btn-primary btn-sm" onclick="playAllShadow()">▶ Écouter tout le message</button>
+            <button class="btn btn-sm" onclick="stopAudio()">⏹ Stop</button>
+            <label style="font-size:0.85rem; font-weight:600; display:flex; align-items:center; gap:6px;">
+              Vitesse :
+              <select id="speech-rate" style="padding:5px 8px; border-radius:8px; border:1px solid #cbd5e1;">
+                <option value="0.8">0.8x (Lent)</option>
+                <option value="0.95" selected>1.0x (Normal)</option>
+                <option value="1.15">1.15x (Rapide)</option>
+              </select>
+            </label>
+            <button class="btn btn-sm" onclick="toggleTranslations()">👁️ Afficher / masquer le français</button>
+          </div>
+
+          <div class="shadow-list" id="shadow-list"></div>
+        </div>
+
+        <div class="sub-block">
+          <span class="step-badge">Étape 2 · 8 min — Quiz Phrasal Verbs de bureau</span>
+          <div id="quiz-jeudi"></div>
+          <div class="exo-footer">
+            <span class="exo-score" id="score-jeudi">Score : 0 / 5</span>
+            <button class="btn btn-sm" onclick="renderQuiz('jeudi')">🔄 Recommencer</button>
+          </div>
+        </div>
+
+        <div class="day-complete-bar">
+          <span style="font-size:0.9rem; color:var(--muted);">Séance du jeudi terminée ?</span>
+          <button class="btn btn-success" onclick="completeDay('day-jeu', this)">✅ Valider le Jeudi</button>
+        </div>
+      </div>
+
+      <div id="panel-vendredi" class="day-panel">
+        <div class="sub-block">
+          <span class="step-badge">Étape 1 · 12 min — Simulation de mini-réunion pro</span>
+          <div id="quiz-vendredi"></div>
+          <div class="exo-footer">
+            <span class="exo-score" id="score-vendredi">Score : 0 / 4</span>
+            <button class="btn btn-sm" onclick="renderQuiz('vendredi')">🔄 Recommencer la simulation</button>
+          </div>
+        </div>
+
+        <div class="sub-block">
+          <span class="step-badge">Étape 2 · 8 min — Révision de tes flashcards « À revoir »</span>
+          <div id="friday-review-list" class="lesson-grid"></div>
+        </div>
+
+        <div class="day-complete-bar">
+          <span style="font-size:0.9rem; color:var(--muted);">Bravo pour ta semaine complète !</span>
+          <button class="btn btn-success" onclick="completeDay('day-ven', this)">✅ Valider le Vendredi</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="../js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sauvegarde & Statistiques — Anglais</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <nav class="quick-nav" aria-label="Navigation principale">
+        <a class="nav-link" href="index.html">📊 Bilan</a>
+        <a class="nav-link" href="programme.html">🗓️ Programme &amp; S'entraîner</a>
+        <a class="nav-link" href="qcm.html">🎲 QCM Entraînement</a>
+        <a class="nav-link active" href="stats.html">📈 Sauvegarde / Statistiques</a>
+        <a class="nav-link" href="ressources.html">🌐 Sites utiles</a>
+      </nav>
+      <button class="btn btn-print" onclick="window.print()">🖨️ Imprimer / PDF</button>
+    </div>
+
+<section class="page-header-mini">
+      <h1>📈 Sauvegarde &amp; Statistiques</h1>
+      <p>Retrouve ta progression en direct et exporte ton historique complet pour faire le point sur ton niveau.</p>
+    </section>
+
+    <section class="card" id="export-suivi">
+      <h2>📊 Tableau de bord en direct</h2>
+      <div class="summary-grid" id="live-progress-grid"></div>
+
+      <div class="history-bar" id="daily-quiz-stats" style="margin-bottom: 12px;">
+        <span>🎯 Quiz quotidiens (Programme) :</span>
+        <span id="daily-quiz-chips">Aucun quiz quotidien réalisé pour le moment.</span>
+      </div>
+
+      <div class="history-bar" id="gq-history" style="margin-bottom: 18px;">
+        <span>🎲 Derniers QCM Entraînement :</span>
+        <span id="gq-history-chips">Aucun QCM validé pour le moment.</span>
+      </div>
+
+      <h2>📤 Exporter mon historique</h2>
+      <p class="section-intro">
+        Copie ou télécharge ce rapport qui rassemble tes séances cochées, tes flashcards, tes scores aux QCM, tes phrases rédigées et tes résultats au test bilan.
+      </p>
+
+      <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:12px;">
+        <button class="btn btn-primary" onclick="refreshExportReport(true)">🔄 Mettre à jour l'aperçu</button>
+        <button class="btn btn-success" onclick="copyProgressReport()">📋 Copier mon historique</button>
+        <button class="btn" onclick="downloadProgressReport()">💾 Télécharger en .txt</button>
+        <span class="feedback-inline" id="export-copy-fb">✅ Historique copié !</span>
+      </div>
+
+      <textarea id="export-report-box" class="export-preview" readonly aria-label="Aperçu du bilan d'historique exportable"></textarea>
+    </section>
+  </div>
+
+  <script src="../js/app.js"></script>
+</body>
+</html>
