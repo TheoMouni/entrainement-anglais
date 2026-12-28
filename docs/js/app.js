@@ -1044,6 +1044,26 @@ if (document.getElementById("kpi-best-retake")) {
   updateRetakeKPI();
 }
 
+function forceAppUpdate() {
+  const url = new URL(window.location.href);
+  url.searchParams.set("maj", Date.now().toString());
+  if ("caches" in window) {
+    caches.keys()
+      .then(keys => Promise.all(keys.map(k => caches.delete(k))))
+      .finally(() => window.location.replace(url.toString()));
+  } else {
+    window.location.replace(url.toString());
+  }
+}
+
+function loadFreshCorrections() {
+  const script = document.createElement("script");
+  script.src = `../js/corrections.js?v=${Date.now()}`;
+  script.onload = () => applyCorrections();
+  script.onerror = () => applyCorrections();
+  document.body.appendChild(script);
+}
+
 function openCorrection(dayKey) {
   openDay(dayKey, false);
   const box = document.getElementById("correction-box-" + dayKey);
@@ -1091,7 +1111,7 @@ if (document.getElementById("studio")) {
   loadChecks();
   loadNotes();
   renderFridayReview();
-  applyCorrections();
+  loadFreshCorrections();
 }
 
 if (document.getElementById("gq-container")) {
