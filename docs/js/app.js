@@ -1044,6 +1044,46 @@ if (document.getElementById("kpi-best-retake")) {
   updateRetakeKPI();
 }
 
+function openCorrection(dayKey) {
+  openDay(dayKey, false);
+  const box = document.getElementById("correction-box-" + dayKey);
+  if (box) {
+    box.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+function applyCorrections() {
+  const data = window.CORRECTIONS || {};
+  ["lundi", "mardi", "mercredi", "jeudi", "vendredi"].forEach(day => {
+    const text = (data[day] || "").trim();
+    if (!text) return;
+
+    const btn = document.getElementById("action-btn-" + day);
+    if (btn) {
+      btn.textContent = "📝 Voir ma correction";
+      btn.classList.remove("btn-primary");
+      btn.classList.add("btn-success");
+      btn.setAttribute("onclick", `openCorrection('${day}')`);
+    }
+
+    const box = document.getElementById("correction-box-" + day);
+    if (box) {
+      box.innerHTML = `
+        <div class="correction-title">📝 Correction personnalisée</div>
+        <div class="correction-body">${escapeHtml(text)}</div>
+      `;
+      box.classList.add("show");
+    }
+  });
+}
+
 if (document.getElementById("studio")) {
   ["lundi", "mardi", "mercredi", "jeudi", "vendredi"].forEach(renderQuiz);
   renderCard();
@@ -1051,6 +1091,7 @@ if (document.getElementById("studio")) {
   loadChecks();
   loadNotes();
   renderFridayReview();
+  applyCorrections();
 }
 
 if (document.getElementById("gq-container")) {

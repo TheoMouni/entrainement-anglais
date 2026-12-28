@@ -16,9 +16,9 @@
         <a class="nav-link" href="stats.html">📈 Sauvegarde / Statistiques</a>
         <a class="nav-link" href="ressources.html">🌐 Sites utiles</a>
       </nav>
-          </div>
+    </div>
 
-    <section class="page-header-mini">
+<section class="page-header-mini">
       <h1>🗓️ Programme &amp; Espace d'entraînement</h1>
       <p>20 minutes par jour du lundi au vendredi, avec minuteur intégré et sauvegarde automatique.</p>
     </section>
@@ -26,7 +26,7 @@
     <section class="card" id="programme">
       <h2>📅 Planning de la semaine</h2>
       <p class="section-intro">
-        Clique sur <strong>« ▶ Travailler »</strong> pour ouvrir immédiatement la séance interactive correspondante. La case <strong>Fait</strong> se coche automatiquement lorsque tu valides la journée en bas de ta séance.
+        Clique sur <strong>« ▶ Travailler »</strong> pour ouvrir immédiatement la séance interactive correspondante.
       </p>
       <table class="responsive-table">
         <thead>
@@ -44,35 +44,35 @@
             <td data-label="Jour"><strong>Lundi</strong></td>
             <td data-label="Thème">Grammaire de base</td>
             <td class="full-mobile" data-label="Séance">Fiche <em>Present Simple/Continuous &amp; Past Perfect</em> + quiz + 5 phrases liées au travail.</td>
-            <td data-label="Action"><button class="btn btn-primary btn-sm" onclick="openDay('lundi', true)">▶ Travailler</button></td>
+            <td data-label="Action"><button id="action-btn-lundi" class="btn btn-primary btn-sm" onclick="openDay('lundi', true)">▶ Travailler</button></td>
           </tr>
           <tr>
             <td class="check-cell" data-label="Fait"><input type="checkbox" id="day-mar" tabindex="-1" aria-disabled="true" onclick="return false;" style="pointer-events: none; cursor: default;" aria-label="Mardi" /></td>
             <td data-label="Jour"><strong>Mardi</strong></td>
             <td data-label="Thème">Vocabulaire pro</td>
             <td class="full-mobile" data-label="Séance">10 flashcards interactives (faux amis, <em>make/do</em>, <em>deadlines</em>) + mini-quiz d'ancrage.</td>
-            <td data-label="Action"><button class="btn btn-primary btn-sm" onclick="openDay('mardi', true)">▶ Travailler</button></td>
+            <td data-label="Action"><button id="action-btn-mardi" class="btn btn-primary btn-sm" onclick="openDay('mardi', true)">▶ Travailler</button></td>
           </tr>
           <tr>
             <td class="check-cell" data-label="Fait"><input type="checkbox" id="day-mer" tabindex="-1" aria-disabled="true" onclick="return false;" style="pointer-events: none; cursor: default;" aria-label="Mercredi" /></td>
             <td data-label="Jour"><strong>Mercredi</strong></td>
             <td data-label="Thème">Emails &amp; Syntaxe</td>
             <td class="full-mobile" data-label="Séance">Règles <code>V-ing</code> &amp; <code>despite</code> + quiz + atelier de rédaction d'email pro corrigé.</td>
-            <td data-label="Action"><button class="btn btn-primary btn-sm" onclick="openDay('mercredi', true)">▶ Travailler</button></td>
+            <td data-label="Action"><button id="action-btn-mercredi" class="btn btn-primary btn-sm" onclick="openDay('mercredi', true)">▶ Travailler</button></td>
           </tr>
           <tr>
             <td class="check-cell" data-label="Fait"><input type="checkbox" id="day-jeu" tabindex="-1" aria-disabled="true" onclick="return false;" style="pointer-events: none; cursor: default;" aria-label="Jeudi" /></td>
             <td data-label="Jour"><strong>Jeudi</strong></td>
             <td data-label="Thème">Phrasal verbs &amp; Écoute</td>
             <td class="full-mobile" data-label="Séance">Audio intégré &amp; <em>shadowing</em> phrase par phrase + quiz sur 5 <em>phrasal verbs</em> de bureau.</td>
-            <td data-label="Action"><button class="btn btn-primary btn-sm" onclick="openDay('jeudi', true)">▶ Travailler</button></td>
+            <td data-label="Action"><button id="action-btn-jeudi" class="btn btn-primary btn-sm" onclick="openDay('jeudi', true)">▶ Travailler</button></td>
           </tr>
           <tr>
             <td class="check-cell" data-label="Fait"><input type="checkbox" id="day-ven" tabindex="-1" aria-disabled="true" onclick="return false;" style="pointer-events: none; cursor: default;" aria-label="Vendredi" /></td>
             <td data-label="Jour"><strong>Vendredi</strong></td>
             <td data-label="Thème">Pratique active</td>
             <td class="full-mobile" data-label="Séance">Simulation de mini-réunion en anglais + révision rapide des flashcards « À revoir ».</td>
-            <td data-label="Action"><button class="btn btn-primary btn-sm" onclick="openDay('vendredi', true)">▶ Travailler</button></td>
+            <td data-label="Action"><button id="action-btn-vendredi" class="btn btn-primary btn-sm" onclick="openDay('vendredi', true)">▶ Travailler</button></td>
           </tr>
         </tbody>
       </table>
@@ -159,6 +159,8 @@
           <span class="save-hint">💾 Sauvegarde automatique activée (inclus dans l'export)</span>
         </div>
 
+        <div id="correction-box-lundi" class="correction-card"></div>
+
         <div class="day-complete-bar">
           <span style="font-size:0.9rem; color:var(--muted);">Séance du lundi terminée ?</span>
           <button class="btn btn-success" onclick="completeDay('day-lun', this)">✅ Valider le Lundi</button>
@@ -195,6 +197,8 @@
             <button class="btn btn-sm" onclick="renderQuiz('mardi')">🔄 Recommencer</button>
           </div>
         </div>
+
+        <div id="correction-box-mardi" class="correction-card"></div>
 
         <div class="day-complete-bar">
           <span style="font-size:0.9rem; color:var(--muted);">Séance du mardi terminée ?</span>
@@ -266,6 +270,8 @@
           </div>
         </div>
 
+        <div id="correction-box-mercredi" class="correction-card"></div>
+
         <div class="day-complete-bar">
           <span style="font-size:0.9rem; color:var(--muted);">Séance du mercredi terminée ?</span>
           <button class="btn btn-success" onclick="completeDay('day-mer', this)">✅ Valider le Mercredi</button>
@@ -305,6 +311,8 @@
           </div>
         </div>
 
+        <div id="correction-box-jeudi" class="correction-card"></div>
+
         <div class="day-complete-bar">
           <span style="font-size:0.9rem; color:var(--muted);">Séance du jeudi terminée ?</span>
           <button class="btn btn-success" onclick="completeDay('day-jeu', this)">✅ Valider le Jeudi</button>
@@ -326,6 +334,8 @@
           <div id="friday-review-list" class="lesson-grid"></div>
         </div>
 
+        <div id="correction-box-vendredi" class="correction-card"></div>
+
         <div class="day-complete-bar">
           <span style="font-size:0.9rem; color:var(--muted);">Bravo pour ta semaine complète !</span>
           <button class="btn btn-success" onclick="completeDay('day-ven', this)">✅ Valider le Vendredi</button>
@@ -334,6 +344,7 @@
     </section>
   </div>
 
+  <script src="../js/corrections.js"></script>
   <script src="../js/app.js"></script>
 </body>
 </html>
