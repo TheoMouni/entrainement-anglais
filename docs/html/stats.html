@@ -16,12 +16,11 @@
         <a class="nav-link active" href="stats.html">📈 Sauvegarde / Statistiques</a>
         <a class="nav-link" href="ressources.html">🌐 Sites utiles</a>
       </nav>
-      <button class="btn btn-print" onclick="window.print()">🖨️ Imprimer / PDF</button>
-    </div>
+          </div>
 
-<section class="page-header-mini">
+    <section class="page-header-mini">
       <h1>📈 Sauvegarde &amp; Statistiques</h1>
-      <p>Retrouve ta progression en direct et exporte ton historique complet pour faire le point sur ton niveau.</p>
+      <p>Retrouve ta progression en direct, télécharge ta sauvegarde en .txt ou recharge une sauvegarde existante.</p>
     </section>
 
     <section class="card" id="export-suivi">
@@ -38,19 +37,19 @@
         <span id="gq-history-chips">Aucun QCM validé pour le moment.</span>
       </div>
 
-      <h2>📤 Exporter mon historique</h2>
+      <h2>💾 Sauvegarde &amp; Historique</h2>
       <p class="section-intro">
-        Copie ou télécharge ce rapport qui rassemble tes séances cochées, tes flashcards, tes scores aux QCM, tes phrases rédigées et tes résultats au test bilan.
+        Télécharge ton fichier de sauvegarde <code>.txt</code> (lisible et rechargeable sur n'importe quel appareil), ou charge une sauvegarde existante pour restaurer toute ta progression.
       </p>
 
       <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:12px;">
-        <button class="btn btn-primary" onclick="refreshExportReport(true)">🔄 Mettre à jour l'aperçu</button>
-        <button class="btn btn-success" onclick="copyProgressReport()">📋 Copier mon historique</button>
-        <button class="btn" onclick="downloadProgressReport()">💾 Télécharger en .txt</button>
-        <span class="feedback-inline" id="export-copy-fb">✅ Historique copié !</span>
+        <button class="btn btn-primary" onclick="downloadProgressReport()">💾 Sauvegarder</button>
+        <button class="btn btn-success" onclick="document.getElementById('import-backup-input').click()">📂 Charger sa sauvegarde</button>
+        <input type="file" id="import-backup-input" accept=".txt,.json,text/plain,application/json" style="display:none;" onchange="importBackupFile(event)" />
+        <span class="feedback-inline" id="backup-status-fb"></span>
       </div>
 
-      <textarea id="export-report-box" class="export-preview" readonly aria-label="Aperçu du bilan d'historique exportable"></textarea>
+      <textarea id="export-report-box" class="export-preview" readonly aria-label="Aperçu du bilan d'historique"></textarea>
     </section>
   </div>
 

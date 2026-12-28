@@ -763,51 +763,104 @@ function refreshExportReport(showFlash) {
   }
 }
 
-function showCopyFeedback(message) {
-  const fb = document.getElementById("export-copy-fb");
+const BACKUP_KEYS = [
+  "anglais_plan_checks_v3",
+  "anglais_plan_notes_v3",
+  "anglais_fc_status",
+  "anglais_daily_quiz_v6",
+  "anglais_gq_history_v4",
+  "anglais_retake_history_v5"
+];
+
+function showBackupFeedback(message, isError = false) {
+  const fb = document.getElementById("backup-status-fb");
   if (!fb) return;
   fb.textContent = message;
+  fb.style.color = isError ? "var(--danger)" : "var(--success)";
   fb.style.display = "inline";
-  setTimeout(() => { fb.style.display = "none"; }, 3000);
+  setTimeout(() => { fb.style.display = "none"; }, 4000);
 }
 
-function fallbackCopy(textarea) {
-  textarea.focus();
-  textarea.select();
-  try {
-    const ok = document.execCommand("copy");
-    showCopyFeedback(ok ? "✅ Historique copié dans le presse-papiers !" : "⚠️ Sélectionné : appuie sur Ctrl+C pour copier.");
-  } catch (e) {
-    showCopyFeedback("⚠️ Sélectionné : appuie sur Ctrl+C pour copier.");
-  }
-}
-
-function copyProgressReport() {
-  refreshExportReport(false);
-  const textarea = document.getElementById("export-report-box");
-  if (!textarea) return;
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(textarea.value)
-      .then(() => showCopyFeedback("✅ Historique copié dans le presse-papiers !"))
-      .catch(() => fallbackCopy(textarea));
-  } else {
-    fallbackCopy(textarea);
-  }
+function buildBackupPayload() {
+  const data = {};
+  BACKUP_KEYS.forEach(key => {
+    const raw = localStorage.getItem(key);
+    if (raw !== null) {
+      try { data[key] = JSON.parse(raw); }
+      catch (e) { data[key] = raw; }
+    }
+  });
+  return {
+    app: "entrainement-anglais",
+    version: 8,
+    exportedAt: new Date().toISOString(),
+    data
+  };
 }
 
 function downloadProgressReport() {
   refreshExportReport(false);
   const box = document.getElementById("export-report-box");
   if (!box) return;
-  const blob = new Blob([box.value], { type: "text/plain;charset=utf-8" });
+  const payload = JSON.stringify(buildBackupPayload());
+  const fullContent = `${box.value}
+
+--- DONNÉES DE SAUVEGARDE (NE PAS MODIFIER) ---
+[BACKUP_DATA]${payload}[/BACKUP_DATA]
+`;
+  const blob = new Blob([fullContent], { type: "text/plain;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = `suivi_anglais_${new Date().toISOString().slice(0, 10)}.txt`;
+  a.download = `sauvegarde_anglais_${new Date().toISOString().slice(0, 10)}.txt`;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
+  showBackupFeedback("✅ Sauvegarde .txt téléchargée !");
+}
+
+function importBackupFile(event) {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const text = String(reader.result || "");
+      const match = text.match(/\[BACKUP_DATA\]([\s\S]*?)\[\/BACKUP_DATA\]/);
+      const rawJson = match ? match[1].trim() : text.trim();
+      const parsed = JSON.parse(rawJson);
+      const source = parsed && parsed.data && typeof parsed.data === "object" ? parsed.data : parsed;
+      if (!source || typeof source !== "object") {
+        throw new Error("Format invalide");
+      }
+
+      let restoredCount = 0;
+      BACKUP_KEYS.forEach(key => {
+        if (Object.prototype.hasOwnProperty.call(source, key)) {
+          const val = typeof source[key] === "string" ? source[key] : JSON.stringify(source[key]);
+          localStorage.setItem(key, val);
+          restoredCount++;
+        }
+      });
+
+      if (restoredCount === 0) {
+        showBackupFeedback("❌ Ce fichier ne contient aucune sauvegarde compatible.", true);
+        return;
+      }
+
+      loadFlashcardStatus();
+      renderGlobalHistory();
+      refreshExportReport(false);
+      showBackupFeedback(`✅ Sauvegarde chargée (${restoredCount} bloc(s) restauré(s)) !`);
+    } catch (e) {
+      showBackupFeedback("❌ Fichier invalide : sélectionne un fichier .txt sauvegardé depuis cette page.", true);
+    } finally {
+      event.target.value = "";
+    }
+  };
+  reader.readAsText(file);
 }
 
 const flashcards = [

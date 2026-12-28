@@ -1,4 +1,4 @@
-# Entraînement d'Anglais Professionnel (A2 → B1/B2)
+# Entraînement d'Anglais Professionnel 
 
 Mini-application web multi-pages dédiée à la progression quotidienne en anglais professionnel (20 minutes par jour), avec suivi automatique des progrès dans le navigateur.
 
